@@ -1,10 +1,15 @@
-﻿import unittest
+import unittest
 from pathlib import Path
 import numpy as np
-from metrics import evaluate
+from metrics import evaluate, choose
 
 
 class Evaluation(unittest.TestCase):
+    def test_no_reject_everything(self):
+        curve = [dict(limit=0,known_rejected=1,strangers_accepted=0),
+                 dict(limit=.4,known_rejected=.45,strangers_accepted=.5)]
+        self.assertEqual(choose(curve)['limit'],.4)
+
     def test_camera_junk_and_frozen_limit(self):
         q = [Path('1_c1'), Path('2_c1')]
         g = [Path('1_c1'),Path('-1_c2'),Path('1_c2'),Path('2_c2')]

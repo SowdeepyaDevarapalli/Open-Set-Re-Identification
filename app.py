@@ -1,4 +1,4 @@
-ï»¿import io
+import io
 import json
 import os
 import sqlite3
@@ -13,8 +13,15 @@ from model import network, preprocess
 
 app = FastAPI()
 torch.set_num_threads(3)
-body, tail = network()
-tail.load_state_dict(torch.load('data/tail.pt',map_location='cpu',weights_only=True))
+bundle = Path('weights/reid.pt')
+body, tail = network(pretrained=not bundle.exists())
+if bundle.exists():
+    checkpoint = torch.load(bundle,map_location='cpu',weights_only=True)
+    body.load_state_dict(checkpoint['body'])
+    tail.load_state_dict(checkpoint['tail'])
+    del checkpoint
+else:
+    tail.load_state_dict(torch.load('data/tail.pt',map_location='cpu',weights_only=True))
 limit = json.loads(Path('validation.json').read_text())['trained']['limit']
 db = os.getenv('DATABASE','gallery.sqlite')
 with closing(sqlite3.connect(db)) as conn:
@@ -45,7 +52,7 @@ def extract(upload):
 def enroll(name: str = Form(...), images: list[UploadFile] = File(...)):
     name = name.strip()
     if not 1 <= len(name) <= 80 or not 1 <= len(images) <= 5:
-        raise HTTPException(400,'Enter a name of 1â€“80 characters and choose 1â€“5 images')
+        raise HTTPException(400,'Enter a name of 1–80 characters and choose 1–5 images')
     rows = [(name,im,z.tobytes()) for im,z in map(extract,images)]
     with closing(sqlite3.connect(db)) as con, con:
         con.execute('BEGIN IMMEDIATE')

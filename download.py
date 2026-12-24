@@ -1,4 +1,4 @@
-﻿from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 
@@ -7,7 +7,7 @@ def fetch(url, name, size):
     dest.parent.mkdir(exist_ok=True)
     if dest.exists() and dest.stat().st_size == size:
         return
-    step = 2**18
+    step = 2**21
     def chunk(start):
         end = min(size, start+step)-1
         for attempt in range(4):
@@ -21,7 +21,7 @@ def fetch(url, name, size):
                 if attempt == 3:
                     raise
     temp = dest.with_suffix('.chunks')
-    with ThreadPoolExecutor(8) as pool, temp.open('wb') as f:
+    with ThreadPoolExecutor(5) as pool, temp.open('wb') as f:
         for block in pool.map(chunk,range(0,size,step)):
             f.write(block)
     temp.replace(dest)

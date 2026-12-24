@@ -87,6 +87,7 @@ if __name__ == '__main__':
         for entry in settings.values():
             entry.update(choose(entry['curve']))
         Path('validation.json').write_text(json.dumps(settings,indent=2))
+        body.to(memory_format=torch.channels_last)
         q,g = files('query'),files('bounding_box_test')
         x = encode(q+g)
         results = {}
