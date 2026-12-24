@@ -1,4 +1,4 @@
-﻿import random
+import random
 import json
 import sys
 from pathlib import Path
@@ -81,11 +81,14 @@ def fit(x, ids):
 
 
 if __name__ == '__main__':
-    from metrics import evaluate
+    from metrics import evaluate, choose
     if '--test' in sys.argv:
+        settings = json.loads(Path('validation.json').read_text())
+        for entry in settings.values():
+            entry.update(choose(entry['curve']))
+        Path('validation.json').write_text(json.dumps(settings,indent=2))
         q,g = files('query'),files('bounding_box_test')
         x = encode(q+g)
-        settings = json.loads(Path('validation.json').read_text())
         results = {}
         for key in ['baseline','trained']:
             if key == 'trained':

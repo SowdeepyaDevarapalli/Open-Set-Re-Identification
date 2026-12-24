@@ -1,9 +1,15 @@
-﻿import numpy as np
+import numpy as np
 
 
 def metadata(p):
     identity, camera, *_ = p.name.split('_')
     return int(identity), int(camera[1])
+
+
+def choose(curve):
+    # Require at least 50% known coverage, then prioritize fewer false links.
+    eligible = [r for r in curve if r['known_rejected'] <= .5]
+    return min(eligible, key=lambda r: (2*r['strangers_accepted']+r['known_rejected'],r['limit']))
 
 
 def evaluate(q, g, features, limit=None):
@@ -36,7 +42,7 @@ def evaluate(q, g, features, limit=None):
     if limit is None:
         # An incorrect link costs twice as much as a manual review.
         curve = [rates(t) for t in np.arange(0,1.01,.01)]
-        limit = min(curve,key=lambda r:2*r['strangers_accepted']+r['known_rejected'])['limit']
+        limit = choose(curve)['limit']
         result['curve'] = curve
     result.update(rates(limit))
     print({k:v for k,v in result.items() if k not in ('curve','wrong_pairs')},flush=True)
