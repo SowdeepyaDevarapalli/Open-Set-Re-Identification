@@ -23,6 +23,8 @@ try {
     if ($after.targets -ne 1) { throw "Target missing after restart" }
     $result = curl.exe -fsS -F "image=@samples/amber.png" "$base/identify" | ConvertFrom-Json
     if ($result.match -ne 'Amber') { throw "Expected Amber" }
+    $unseen = curl.exe -fsS -F "image=@samples/violet.png" "$base/identify" | ConvertFrom-Json
+    if ($unseen.status -ne 'new') { throw "Expected Violet to be rejected" }
     Write-Output 'PASS - page, health, enrolment, restart and identification'
 } finally {
     docker compose -p $project down -v
