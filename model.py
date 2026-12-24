@@ -15,4 +15,3 @@ def network(pretrained=True):
     body = nn.Sequential(*list(model.children())[:-3], model.layer4[0])
     tail = nn.Sequential(model.layer4[1], model.avgpool, nn.Flatten())
     return body.eval(), tail.eval()
-

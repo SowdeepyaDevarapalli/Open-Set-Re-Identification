@@ -21,6 +21,3 @@ random.Random(42).shuffle(ids)
 for name, group in [('val',ids[:100]),('train',ids[100:])]:
     Path(name+'_ids.txt').write_text(''.join(f'{i}\n' for i in sorted(group)))
 print(root, len(ids))
-
-
-

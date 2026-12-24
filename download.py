@@ -29,4 +29,3 @@ def fetch(url, name, size):
 if __name__ == '__main__':
     fetch('https://download.pytorch.org/models/resnet18-f37072fd.pth','resnet18-f37072fd.pth',46830571)
     fetch('https://drive.usercontent.google.com/download?id=0B8-rUzbwVRk0c054eEozWG9COHM&export=download&confirm=t&resourcekey=0-8nyl7K9_x37HlQm34MmrYQ','market.zip',152733771)
-

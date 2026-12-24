@@ -20,4 +20,3 @@ class Evaluation(unittest.TestCase):
         self.assertEqual(result['strangers_accepted'],1)
         self.assertEqual(result['known_rejected'],1)
         self.assertNotIn('curve',result)
-
