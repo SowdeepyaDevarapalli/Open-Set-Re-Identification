@@ -1,0 +1,6 @@
+﻿*
+!app.py
+!model.py
+!validation.json
+!weights/
+!weights/*
