@@ -1,4 +1,4 @@
-﻿"""Run after training with python -m unittest test_api."""
+"""Run after training with python -m unittest test_api."""
 from pathlib import Path
 import os
 import tempfile

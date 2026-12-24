@@ -1,4 +1,4 @@
-﻿"""Create a private local review page. Never commit the data directory."""
+"""Create a private local review page. Never commit the data directory."""
 import json
 from pathlib import Path
 from html import escape

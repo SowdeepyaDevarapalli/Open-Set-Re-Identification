@@ -1,4 +1,4 @@
-﻿"""Package only the inference layers and verify them against a fixed input."""
+"""Package only the inference layers and verify them against a fixed input."""
 from pathlib import Path
 import torch
 from model import network

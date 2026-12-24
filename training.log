@@ -1,0 +1,20 @@
+Encoded 0 of 1604
+Encoded 1024 of 1604
+{'rank1': 0.14, 'mAP': 0.09262899874362268, 'queries': 100, 'strangers': 25, 'known': 75, 'limit': 0.0, 'strangers_accepted': 0.0, 'known_rejected': 1.0}
+Encoded 0 of 11332
+Encoded 1024 of 11332
+Encoded 2048 of 11332
+Encoded 3072 of 11332
+Encoded 4096 of 11332
+Encoded 5120 of 11332
+Encoded 6144 of 11332
+Encoded 7168 of 11332
+Encoded 8192 of 11332
+Encoded 9216 of 11332
+Encoded 10240 of 11332
+Encoded 11264 of 11332
+Epoch 1 loss 6.443928339387064
+Epoch 2 loss 3.209388504594059
+Epoch 3 loss 1.8543894531699898
+Epoch 4 loss 1.1529337867336757
+{'rank1': 0.42, 'mAP': 0.27680747674481193, 'queries': 100, 'strangers': 25, 'known': 75, 'limit': 0.32, 'strangers_accepted': 0.24, 'known_rejected': 0.37333333333333335}

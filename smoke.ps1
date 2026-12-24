@@ -1,4 +1,4 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 $project = "reidcheck" + [guid]::NewGuid().ToString("N").Substring(0,8)
 $base = "http://127.0.0.1:8080"

@@ -52,7 +52,7 @@ def extract(upload):
 def enroll(name: str = Form(...), images: list[UploadFile] = File(...)):
     name = name.strip()
     if not 1 <= len(name) <= 80 or not 1 <= len(images) <= 5:
-        raise HTTPException(400,'Enter a name of 1–80 characters and choose 1–5 images')
+        raise HTTPException(400,'Enter a name of 1â€“80 characters and choose 1â€“5 images')
     rows = [(name,im,z.tobytes()) for im,z in map(extract,images)]
     with closing(sqlite3.connect(db)) as con, con:
         con.execute('BEGIN IMMEDIATE')
