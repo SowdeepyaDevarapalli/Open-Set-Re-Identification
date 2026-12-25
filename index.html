@@ -16,6 +16,26 @@ button:hover{filter:brightness(1.15)}output{display:block;padding:22px 0;font-we
 figure{margin:0;width:calc((100% - 90px)/6);overflow-wrap:anywhere}img{width:100%;aspect-ratio:2/3;object-fit:contain;border-radius:10px;background:#dde6e2}
 figure:first-child img{outline:3px solid #388574}figcaption{font-weight:600}
 @media(max-width:740px){section{display:grid;grid-template-columns:100%}figure{width:calc(33% - 12px)}}
+body{background:#f1f5f4;max-width:1250px;padding:28px 4vw}
+header{flex-wrap:wrap}header b:before{content:'\25C8';color:#15836e;margin-right:10px}
+h1{font-size:clamp(30px,4vw,46px);margin-top:30px}
+form{box-shadow:0 4px 20px #19373608;gap:12px;padding:22px;border:1px solid #17383b14}
+label{font-size:14px;font-weight:600}input{margin-top:6px;font-weight:400}
+input[type=file]{border-style:dashed;cursor:pointer;padding:9px}
+input::file-selector-button{background:#d8f3e6;border:0;padding:9px 14px;border-radius:5px;color:#123e3b;font-weight:600;cursor:pointer;margin-right:12px}
+label.over input{outline:3px solid #58b89c}
+.preview{display:flex;gap:6px;margin-top:5px}.preview:empty{display:none}
+.preview img{width:42px;height:54px;border-radius:5px}
+button:disabled{opacity:.6;cursor:wait}
+output{display:flex;gap:12px;align-items:center;flex-wrap:wrap;overflow-wrap:anywhere}
+output b{background:#c1efd9;color:#114e3f;padding:6px 12px;font:700 13px system-ui;border-radius:20px}
+output b.new{background:#ffe6bd;color:#774500}
+article{gap:12px}figure{background:white;border-radius:14px;padding:10px;width:calc((100% - 60px)/6)}
+figure:first-child{background:#14383e;color:white}figure:first-child img{outline:none}
+figcaption{font-size:15px;margin:7px 0 3px}figure small{font-size:13px}
+meter{width:100%;display:block;accent-color:#218572}
+@media(max-width:850px){figure{width:calc((100% - 24px)/3)}}
+@media(max-width:520px){figure{width:calc(50% - 6px)}form{padding:16px}}
 </style>
 <header><b>ReID / Gallery</b><span id="health">Connecting…</span></header>
 <h1>Find a target</h1>
@@ -27,22 +47,52 @@ figure:first-child img{outline:3px solid #388574}figcaption{font-weight:600}
 <button>Save target</button></form>
 <form action="/identify"><h2>02 &nbsp; Identify</h2>
 <label>Query image<input type="file" name="image" accept="image/*" required></label>
-<span>Returns up to five neighbours ranked by cosine similarity.</span>
+<span>Drop an image or browse. Results show up to five targets ranked by cosine similarity.</span>
 <button>Search gallery →</button></form>
 </section>
 <output aria-live="polite"></output><article></article>
 <script>
 const statusBox=document.querySelector('output'), grid=document.querySelector('article')
-let preview
+let preview, cutoff
+for(const input of document.querySelectorAll('input[type=file]')){
+ const label=input.parentElement, tray=document.createElement('div')
+ tray.className='preview'
+ label.append(tray)
+ function render(){
+  for(const old of tray.children)URL.revokeObjectURL(old.src)
+  tray.replaceChildren()
+  const files=Array.from(input.files)
+  input.setCustomValidity(files.length>(input.multiple?5:1)?'Too many images':files.some(f=>f.size>8000000)?'Each image must be under 8 MB':'')
+  for(const file of files.slice(0,5)){
+   const pic=new Image()
+   pic.src=URL.createObjectURL(file);pic.alt=file.name
+   tray.append(pic)
+  }
+ }
+ input.onchange=render
+ input.form.addEventListener('reset',()=>setTimeout(render,0))
+ label.ondragover=e=>{e.preventDefault();label.classList.add('over')}
+ label.ondragleave=()=>label.classList.remove('over')
+ label.ondrop=e=>{
+  e.preventDefault();label.classList.remove('over')
+  const files=e.dataTransfer.files
+  if(!files.length||files.length>(input.multiple?5:1)){
+   statusBox.textContent=input.multiple?'Drop up to five images':'Drop one query image';return
+  }
+  input.files=files;render()
+ }
+}
 async function health(){
  const r=await fetch('/health'), data=await r.json()
- document.querySelector('#health').textContent=data.targets+' enrolled · distance ≤ '+data.distance_limit.toFixed(2)
+ cutoff=1-data.distance_limit
+ document.querySelector('#health').textContent=data.model_version+' | '+data.targets+' enrolled | min similarity '+cutoff.toFixed(2)
 }
 function card(url,title,score){
  const item=document.createElement('figure'),pic=new Image(),caption=document.createElement('figcaption')
  pic.src=url;pic.alt=title;caption.textContent=title
  item.append(pic,caption)
- if(score!==undefined){const sub=document.createElement('small');sub.textContent=score.toFixed(3);item.append(sub)}
+ if(score!==undefined){const sub=document.createElement('small');sub.textContent=score.toFixed(3);const bar=document.createElement('meter');bar.min=-1;bar.max=1;bar.value=score
+ bar.setAttribute('aria-label','Cosine similarity');item.append(sub,bar)}
  grid.append(item)
 }
 for(const form of document.forms)form.onsubmit=async e=>{
@@ -58,9 +108,13 @@ for(const form of document.forms)form.onsubmit=async e=>{
   const result=await r.json()
   if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Check the name and image files.')
   if(result.closest){
-   statusBox.textContent=result.status==='known'?'Match · '+result.match:'New · '+(result.closest.length?'No target within the distance limit':'Gallery is empty')
+   const badge=document.createElement('b'),detail=document.createElement('small')
+   badge.textContent=result.status.toUpperCase()
+   badge.className=result.status
+   detail.textContent=result.closest.length?'Best similarity '+result.score.toFixed(3)+(cutoff!==undefined?' / minimum '+cutoff.toFixed(3):''):'Gallery is empty'
+   statusBox.replaceChildren(badge,result.match||'',detail)
    preview=URL.createObjectURL(data.get('image'));card(preview,'Query')
-   result.closest.forEach(x=>card(x.url,x.name,x.score))
+   result.closest.forEach((x,i)=>card(x.url,'#'+(i+1)+'  '+x.name,x.score))
   }else{statusBox.textContent='Saved '+result.name;form.reset();await health()}
  }catch(err){statusBox.textContent=err.message}
  finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
