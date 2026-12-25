@@ -21,5 +21,4 @@ Encoded 19456 of 23100
 Encoded 20480 of 23100
 Encoded 21504 of 23100
 Encoded 22528 of 23100
-{'rank1': 0.09619952494061758, 'mAP': 0.0318057084322338, 'queries': 3368, 'strangers': 831, 'known': 2537, 'limit': 0.19, 'strangers_accepted': 0.7509025270758123, 'known_rejected': 0.262908947575877}
-{'rank1': 0.2375296912114014, 'mAP': 0.10743705459251865, 'queries': 3368, 'strangers': 831, 'known': 2537, 'limit': 0.32, 'strangers_accepted': 0.851985559566787, 'known_rejected': 0.12495072920772567}
+{'rank1': 0.5810570071258907, 'mAP': 0.3412237371111091, 'queries': 3368, 'strangers': 831, 'known': 2537, 'limit': 0.26, 'strangers_accepted': 0.4187725631768953, 'known_rejected': 0.3417422152148207}

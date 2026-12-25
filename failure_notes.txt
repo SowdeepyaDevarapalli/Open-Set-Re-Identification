@@ -1,5 +1,5 @@
-﻿Both crops contain pale pleated fabric and dark hair. The candidate is a partial detection labelled 0000, so the crop loses most of the shape cues.
-The bright outfit and walking pose appear similar. The candidate has a yellow top and a dark bag, details the small embedding may underweight.
-Both show dark upper clothing and a short dark lower garment. The query has motion blur, while the candidate's large backpack is visible from behind.
-A dark top and a light horizontal bag near the waist appear in both views. The bags differ in size and position, but the color layout is similar.
-Dark tops, shorts and front-facing walking poses align. The candidate's printed shirt and different strap are small details at this resolution.
+Both rear views show long dark hair and light pleated clothing. The large pink shoulder bag on the right was likely outweighed by the clothing pattern.
+Both crops have dark tops, short bottoms and diagonal straps. The candidate is a background detection (ID 0000) with another person at the edge.
+Similar hair, bare legs and the same pavement align in both views. The white dress differs from the dark top and shorts, suggesting background or outline bias.
+A red shirt, dark shorts and a black backpack dominate both crops. The query is blurred and seen from behind, obscuring smaller footwear cues.
+Dark shirts and blue shorts with red side panels create almost identical color layouts. The loose shirt and missing facial detail leave few distinctive cues.
