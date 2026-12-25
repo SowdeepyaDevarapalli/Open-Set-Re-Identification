@@ -1,0 +1,550 @@
+{
+  "trained": {
+    "limit": 0.22,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.65,
+    "identities": 100,
+    "curve": [
+      {
+        "limit": 0.0,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.01,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.02,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.03,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.04,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.05,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.06,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.07,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.08,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.09,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.1,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.11,
+        "strangers_accepted": 0.0,
+        "known_rejected": 1.0
+      },
+      {
+        "limit": 0.12,
+        "strangers_accepted": 0.01,
+        "known_rejected": 0.98
+      },
+      {
+        "limit": 0.13,
+        "strangers_accepted": 0.01,
+        "known_rejected": 0.97
+      },
+      {
+        "limit": 0.14,
+        "strangers_accepted": 0.02,
+        "known_rejected": 0.95
+      },
+      {
+        "limit": 0.15,
+        "strangers_accepted": 0.02,
+        "known_rejected": 0.95
+      },
+      {
+        "limit": 0.16,
+        "strangers_accepted": 0.02,
+        "known_rejected": 0.93
+      },
+      {
+        "limit": 0.17,
+        "strangers_accepted": 0.02,
+        "known_rejected": 0.9
+      },
+      {
+        "limit": 0.18,
+        "strangers_accepted": 0.04,
+        "known_rejected": 0.86
+      },
+      {
+        "limit": 0.19,
+        "strangers_accepted": 0.06,
+        "known_rejected": 0.81
+      },
+      {
+        "limit": 0.2,
+        "strangers_accepted": 0.07,
+        "known_rejected": 0.77
+      },
+      {
+        "limit": 0.21,
+        "strangers_accepted": 0.07,
+        "known_rejected": 0.73
+      },
+      {
+        "limit": 0.22,
+        "strangers_accepted": 0.1,
+        "known_rejected": 0.65
+      },
+      {
+        "limit": 0.23,
+        "strangers_accepted": 0.11,
+        "known_rejected": 0.58
+      },
+      {
+        "limit": 0.24,
+        "strangers_accepted": 0.13,
+        "known_rejected": 0.56
+      },
+      {
+        "limit": 0.25,
+        "strangers_accepted": 0.14,
+        "known_rejected": 0.54
+      },
+      {
+        "limit": 0.26,
+        "strangers_accepted": 0.2,
+        "known_rejected": 0.47
+      },
+      {
+        "limit": 0.27,
+        "strangers_accepted": 0.25,
+        "known_rejected": 0.38
+      },
+      {
+        "limit": 0.28,
+        "strangers_accepted": 0.28,
+        "known_rejected": 0.35
+      },
+      {
+        "limit": 0.29,
+        "strangers_accepted": 0.38,
+        "known_rejected": 0.31
+      },
+      {
+        "limit": 0.3,
+        "strangers_accepted": 0.46,
+        "known_rejected": 0.23
+      },
+      {
+        "limit": 0.31,
+        "strangers_accepted": 0.49,
+        "known_rejected": 0.17
+      },
+      {
+        "limit": 0.32,
+        "strangers_accepted": 0.58,
+        "known_rejected": 0.13
+      },
+      {
+        "limit": 0.33,
+        "strangers_accepted": 0.65,
+        "known_rejected": 0.11
+      },
+      {
+        "limit": 0.34,
+        "strangers_accepted": 0.72,
+        "known_rejected": 0.08
+      },
+      {
+        "limit": 0.35,
+        "strangers_accepted": 0.79,
+        "known_rejected": 0.05
+      },
+      {
+        "limit": 0.36,
+        "strangers_accepted": 0.85,
+        "known_rejected": 0.02
+      },
+      {
+        "limit": 0.37,
+        "strangers_accepted": 0.89,
+        "known_rejected": 0.01
+      },
+      {
+        "limit": 0.38,
+        "strangers_accepted": 0.94,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.39,
+        "strangers_accepted": 0.98,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.4,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.41,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.42,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.43,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.44,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.45,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.46,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.47,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.48,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.49,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.5,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.51,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.52,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.53,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.54,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.55,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.56,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.57,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.58,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.59,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.6,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.61,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.62,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.63,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.64,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.65,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.66,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.67,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.68,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.69,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.7,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.71,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.72,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.73,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.74,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.75,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.76,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.77,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.78,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.79,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.8,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.81,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.82,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.83,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.84,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.85,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.86,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.87,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.88,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.89,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.9,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.91,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.92,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.93,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.94,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.95,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.96,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.97,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.98,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 0.99,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      },
+      {
+        "limit": 1.0,
+        "strangers_accepted": 1.0,
+        "known_rejected": 0.0
+      }
+    ]
+  },
+  "epoch": 19,
+  "retrieval": {
+    "rank1": 0.69,
+    "mAP": 0.5516179236312976,
+    "queries": 100,
+    "strangers": 25,
+    "known": 75,
+    "wrong_pairs": [
+      [
+        "0028_c1s4_033506_01.jpg",
+        "0093_c2s1_014176_01.jpg"
+      ],
+      [
+        "0064_c2s1_008301_01.jpg",
+        "0093_c2s1_014176_01.jpg"
+      ],
+      [
+        "0069_c2s3_057977_03.jpg",
+        "0303_c3s1_067492_01.jpg"
+      ],
+      [
+        "0081_c1s1_013176_01.jpg",
+        "0037_c1s1_003951_01.jpg"
+      ],
+      [
+        "0086_c1s1_013476_04.jpg",
+        "1000_c2s2_151852_02.jpg"
+      ]
+    ],
+    "limit": 0.22,
+    "strangers_accepted": 0.08,
+    "known_rejected": 0.6
+  },
+  "device": "Tesla T4",
+  "torch": "2.11.0+cu130"
+}

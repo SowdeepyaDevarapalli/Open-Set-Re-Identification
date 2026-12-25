@@ -1,0 +1,202 @@
+[
+  {
+    "epoch": 1,
+    "loss": 6.7638416640502586,
+    "rank1": 0.28,
+    "mAP": 0.18670393261892249,
+    "limit": 0.21,
+    "strangers_accepted": 0.06,
+    "known_rejected": 0.89,
+    "identities": 100
+  },
+  {
+    "epoch": 2,
+    "loss": 4.597146053098689,
+    "rank1": 0.38,
+    "mAP": 0.31574559996004786,
+    "limit": 0.21,
+    "strangers_accepted": 0.09,
+    "known_rejected": 0.85,
+    "identities": 100
+  },
+  {
+    "epoch": 3,
+    "loss": 3.3117402232972917,
+    "rank1": 0.48,
+    "mAP": 0.3784555214232361,
+    "limit": 0.21,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.82,
+    "identities": 100
+  },
+  {
+    "epoch": 4,
+    "loss": 2.6714542396998002,
+    "rank1": 0.53,
+    "mAP": 0.4089815345173316,
+    "limit": 0.23,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.73,
+    "identities": 100
+  },
+  {
+    "epoch": 5,
+    "loss": 2.3195301711896046,
+    "rank1": 0.6,
+    "mAP": 0.44330480991527665,
+    "limit": 0.23,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.72,
+    "identities": 100
+  },
+  {
+    "epoch": 6,
+    "loss": 2.06639162968781,
+    "rank1": 0.61,
+    "mAP": 0.46170892259870383,
+    "limit": 0.23,
+    "strangers_accepted": 0.07,
+    "known_rejected": 0.73,
+    "identities": 100
+  },
+  {
+    "epoch": 7,
+    "loss": 1.9570400829369066,
+    "rank1": 0.63,
+    "mAP": 0.48311332774805094,
+    "limit": 0.23,
+    "strangers_accepted": 0.09,
+    "known_rejected": 0.67,
+    "identities": 100
+  },
+  {
+    "epoch": 8,
+    "loss": 1.8517825980644442,
+    "rank1": 0.58,
+    "mAP": 0.48308289165495794,
+    "limit": 0.23,
+    "strangers_accepted": 0.05,
+    "known_rejected": 0.73,
+    "identities": 100
+  },
+  {
+    "epoch": 9,
+    "loss": 1.7768732518126062,
+    "rank1": 0.64,
+    "mAP": 0.500561086615349,
+    "limit": 0.24,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.65,
+    "identities": 100
+  },
+  {
+    "epoch": 10,
+    "loss": 1.7046509812780692,
+    "rank1": 0.61,
+    "mAP": 0.5083662884971851,
+    "limit": 0.23,
+    "strangers_accepted": 0.08,
+    "known_rejected": 0.68,
+    "identities": 100
+  },
+  {
+    "epoch": 11,
+    "loss": 1.6470006724535409,
+    "rank1": 0.61,
+    "mAP": 0.5217181389247654,
+    "limit": 0.22,
+    "strangers_accepted": 0.07,
+    "known_rejected": 0.74,
+    "identities": 100
+  },
+  {
+    "epoch": 12,
+    "loss": 1.6234705919599803,
+    "rank1": 0.63,
+    "mAP": 0.5254655189756019,
+    "limit": 0.22,
+    "strangers_accepted": 0.07,
+    "known_rejected": 0.69,
+    "identities": 100
+  },
+  {
+    "epoch": 13,
+    "loss": 1.6007167087436396,
+    "rank1": 0.64,
+    "mAP": 0.53145982390354,
+    "limit": 0.22,
+    "strangers_accepted": 0.08,
+    "known_rejected": 0.7,
+    "identities": 100
+  },
+  {
+    "epoch": 14,
+    "loss": 1.568101164311339,
+    "rank1": 0.69,
+    "mAP": 0.5452596347308123,
+    "limit": 0.22,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.68,
+    "identities": 100
+  },
+  {
+    "epoch": 15,
+    "loss": 1.5483830601482067,
+    "rank1": 0.7,
+    "mAP": 0.5441180264367551,
+    "limit": 0.22,
+    "strangers_accepted": 0.08,
+    "known_rejected": 0.69,
+    "identities": 100
+  },
+  {
+    "epoch": 16,
+    "loss": 1.5375211057016405,
+    "rank1": 0.69,
+    "mAP": 0.5458270811879339,
+    "limit": 0.22,
+    "strangers_accepted": 0.09,
+    "known_rejected": 0.7,
+    "identities": 100
+  },
+  {
+    "epoch": 17,
+    "loss": 1.5279180222311937,
+    "rank1": 0.69,
+    "mAP": 0.5452142389348547,
+    "limit": 0.23,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.62,
+    "identities": 100
+  },
+  {
+    "epoch": 18,
+    "loss": 1.5227861579528637,
+    "rank1": 0.7,
+    "mAP": 0.5486583896266833,
+    "limit": 0.22,
+    "strangers_accepted": 0.09,
+    "known_rejected": 0.67,
+    "identities": 100
+  },
+  {
+    "epoch": 19,
+    "loss": 1.5116898313080525,
+    "rank1": 0.69,
+    "mAP": 0.5516179236312976,
+    "limit": 0.22,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.65,
+    "identities": 100
+  },
+  {
+    "epoch": 20,
+    "loss": 1.508667936432833,
+    "rank1": 0.7,
+    "mAP": 0.5502439728191793,
+    "limit": 0.23,
+    "strangers_accepted": 0.1,
+    "known_rejected": 0.61,
+    "identities": 100
+  }
+]

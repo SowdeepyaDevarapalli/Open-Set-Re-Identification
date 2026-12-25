@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -14,16 +15,16 @@ from model import network, preprocess
 app = FastAPI()
 torch.set_num_threads(3)
 bundle = Path('weights/reid.pt')
-body, tail = network(pretrained=not bundle.exists())
-if bundle.exists():
-    checkpoint = torch.load(bundle,map_location='cpu',weights_only=True)
-    body.load_state_dict(checkpoint['body'])
-    tail.load_state_dict(checkpoint['tail'])
-    del checkpoint
-else:
-    tail.load_state_dict(torch.load('data/tail.pt',map_location='cpu',weights_only=True))
-limit = json.loads(Path('validation.json').read_text())['trained']['limit']
-db = os.getenv('DATABASE','gallery.sqlite')
+settings = json.loads(Path('validation.json').read_text())
+if hashlib.sha256(bundle.read_bytes()).hexdigest() != settings['sha256']:
+    raise RuntimeError('Model and validation settings do not match')
+body, tail = network(pretrained=False)
+checkpoint = torch.load(bundle,map_location='cpu',weights_only=True)
+body.load_state_dict(checkpoint['body'])
+tail.load_state_dict(checkpoint['tail'])
+del checkpoint
+limit = settings['trained']['limit']
+db = os.getenv('DATABASE','gallery-v2.sqlite')
 with closing(sqlite3.connect(db)) as conn:
     conn.execute('CREATE TABLE IF NOT EXISTS photos (id INTEGER PRIMARY KEY, name TEXT, image BLOB, vector BLOB)')
 
@@ -92,4 +93,4 @@ def identify(image: UploadFile = File(...)):
 def health():
     with closing(sqlite3.connect(db)) as con:
         count = con.execute('SELECT COUNT(DISTINCT name) FROM photos').fetchone()[0]
-    return dict(model_version='resnet18-market-v1',distance_limit=limit,targets=count)
+    return dict(model_version=settings['version'],distance_limit=limit,targets=count)

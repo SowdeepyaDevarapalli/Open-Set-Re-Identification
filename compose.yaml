@@ -2,7 +2,7 @@ services:
   model:
     build: .
     environment:
-      DATABASE: /store/gallery.sqlite
+      DATABASE: /store/gallery-v2.sqlite
     volumes:
       - gallery:/store
     healthcheck:

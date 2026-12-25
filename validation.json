@@ -539,31 +539,31 @@
     "known_rejected": 0.4666666666666667
   },
   "trained": {
-    "rank1": 0.42,
-    "mAP": 0.27680747674481193,
+    "rank1": 0.69,
+    "mAP": 0.5516770993483681,
     "queries": 100,
     "strangers": 25,
     "known": 75,
     "wrong_pairs": [
       [
-        "0020_c1s1_001526_03.jpg",
-        "0037_c2s1_003976_04.jpg"
+        "0028_c1s4_033506_01.jpg",
+        "0093_c2s1_014176_01.jpg"
       ],
       [
-        "0030_c1s1_002551_03.jpg",
-        "0273_c3s1_059942_02.jpg"
-      ],
-      [
-        "0047_c1s6_027846_02.jpg",
-        "1455_c4s6_009685_01.jpg"
+        "0064_c2s1_008301_01.jpg",
+        "0093_c2s1_014176_01.jpg"
       ],
       [
         "0069_c2s3_057977_03.jpg",
-        "0451_c3s1_113583_01.jpg"
+        "0303_c3s1_067492_01.jpg"
       ],
       [
         "0081_c1s1_013176_01.jpg",
-        "0202_c4s1_036951_01.jpg"
+        "0037_c1s1_003951_01.jpg"
+      ],
+      [
+        "0086_c1s1_013476_04.jpg",
+        "1000_c2s2_151852_02.jpg"
       ]
     ],
     "curve": [
@@ -630,146 +630,146 @@
       {
         "limit": 0.12,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
+        "known_rejected": 0.9733333333333334
       },
       {
         "limit": 0.13,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
+        "known_rejected": 0.96
       },
       {
         "limit": 0.14,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
+        "known_rejected": 0.9333333333333333
       },
       {
         "limit": 0.15,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
+        "known_rejected": 0.9333333333333333
       },
       {
         "limit": 0.16,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
+        "known_rejected": 0.9066666666666666
       },
       {
         "limit": 0.17,
         "strangers_accepted": 0.0,
-        "known_rejected": 1.0
-      },
-      {
-        "limit": 0.18,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.9866666666666667
-      },
-      {
-        "limit": 0.19,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.9733333333333334
-      },
-      {
-        "limit": 0.2,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.96
-      },
-      {
-        "limit": 0.21,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.9466666666666667
-      },
-      {
-        "limit": 0.22,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.9333333333333333
-      },
-      {
-        "limit": 0.23,
-        "strangers_accepted": 0.0,
-        "known_rejected": 0.92
-      },
-      {
-        "limit": 0.24,
-        "strangers_accepted": 0.0,
         "known_rejected": 0.88
       },
       {
-        "limit": 0.25,
+        "limit": 0.18,
         "strangers_accepted": 0.04,
-        "known_rejected": 0.8133333333333334
+        "known_rejected": 0.84
       },
       {
-        "limit": 0.26,
+        "limit": 0.19,
         "strangers_accepted": 0.04,
         "known_rejected": 0.8
       },
       {
-        "limit": 0.27,
-        "strangers_accepted": 0.08,
+        "limit": 0.2,
+        "strangers_accepted": 0.04,
         "known_rejected": 0.76
       },
       {
-        "limit": 0.28,
-        "strangers_accepted": 0.12,
-        "known_rejected": 0.7066666666666667
+        "limit": 0.21,
+        "strangers_accepted": 0.04,
+        "known_rejected": 0.6933333333333334
       },
       {
-        "limit": 0.29,
-        "strangers_accepted": 0.12,
-        "known_rejected": 0.64
+        "limit": 0.22,
+        "strangers_accepted": 0.08,
+        "known_rejected": 0.6
       },
       {
-        "limit": 0.3,
-        "strangers_accepted": 0.16,
-        "known_rejected": 0.5733333333333334
+        "limit": 0.23,
+        "strangers_accepted": 0.08,
+        "known_rejected": 0.5333333333333333
       },
       {
-        "limit": 0.31,
-        "strangers_accepted": 0.24,
+        "limit": 0.24,
+        "strangers_accepted": 0.08,
+        "known_rejected": 0.5066666666666667
+      },
+      {
+        "limit": 0.25,
+        "strangers_accepted": 0.08,
         "known_rejected": 0.49333333333333335
       },
       {
-        "limit": 0.32,
+        "limit": 0.26,
+        "strangers_accepted": 0.08,
+        "known_rejected": 0.44
+      },
+      {
+        "limit": 0.27,
+        "strangers_accepted": 0.12,
+        "known_rejected": 0.36
+      },
+      {
+        "limit": 0.28,
+        "strangers_accepted": 0.16,
+        "known_rejected": 0.3333333333333333
+      },
+      {
+        "limit": 0.29,
         "strangers_accepted": 0.24,
-        "known_rejected": 0.37333333333333335
+        "known_rejected": 0.29333333333333333
       },
       {
-        "limit": 0.33,
+        "limit": 0.3,
+        "strangers_accepted": 0.32,
+        "known_rejected": 0.21333333333333335
+      },
+      {
+        "limit": 0.31,
         "strangers_accepted": 0.36,
-        "known_rejected": 0.25333333333333335
+        "known_rejected": 0.17333333333333334
       },
       {
-        "limit": 0.34,
-        "strangers_accepted": 0.52,
-        "known_rejected": 0.16
-      },
-      {
-        "limit": 0.35000000000000003,
-        "strangers_accepted": 0.64,
+        "limit": 0.32,
+        "strangers_accepted": 0.44,
         "known_rejected": 0.13333333333333333
       },
       {
+        "limit": 0.33,
+        "strangers_accepted": 0.56,
+        "known_rejected": 0.12
+      },
+      {
+        "limit": 0.34,
+        "strangers_accepted": 0.56,
+        "known_rejected": 0.09333333333333334
+      },
+      {
+        "limit": 0.35000000000000003,
+        "strangers_accepted": 0.68,
+        "known_rejected": 0.05333333333333334
+      },
+      {
         "limit": 0.36,
-        "strangers_accepted": 0.76,
-        "known_rejected": 0.08
+        "strangers_accepted": 0.68,
+        "known_rejected": 0.04
       },
       {
         "limit": 0.37,
-        "strangers_accepted": 0.88,
-        "known_rejected": 0.05333333333333334
+        "strangers_accepted": 0.72,
+        "known_rejected": 0.02666666666666667
       },
       {
         "limit": 0.38,
         "strangers_accepted": 0.88,
-        "known_rejected": 0.02666666666666667
+        "known_rejected": 0.0
       },
       {
         "limit": 0.39,
-        "strangers_accepted": 0.96,
-        "known_rejected": 0.013333333333333334
+        "strangers_accepted": 0.92,
+        "known_rejected": 0.0
       },
       {
         "limit": 0.4,
-        "strangers_accepted": 0.96,
+        "strangers_accepted": 1.0,
         "known_rejected": 0.0
       },
       {
@@ -1073,8 +1073,10 @@
         "known_rejected": 0.0
       }
     ],
-    "limit": 0.32,
-    "strangers_accepted": 0.24,
-    "known_rejected": 0.37333333333333335
-  }
+    "limit": 0.26,
+    "strangers_accepted": 0.08,
+    "known_rejected": 0.44
+  },
+  "version": "resnet18-market-v2-epoch19",
+  "sha256": "0d97d4c850d4aa4b27d88e357b183ce3a24225544c34bbd13f508304cb441482"
 }

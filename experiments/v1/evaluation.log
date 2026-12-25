@@ -1,0 +1,25 @@
+Encoded 0 of 23100
+Encoded 1024 of 23100
+Encoded 2048 of 23100
+Encoded 3072 of 23100
+Encoded 4096 of 23100
+Encoded 5120 of 23100
+Encoded 6144 of 23100
+Encoded 7168 of 23100
+Encoded 8192 of 23100
+Encoded 9216 of 23100
+Encoded 10240 of 23100
+Encoded 11264 of 23100
+Encoded 12288 of 23100
+Encoded 13312 of 23100
+Encoded 14336 of 23100
+Encoded 15360 of 23100
+Encoded 16384 of 23100
+Encoded 17408 of 23100
+Encoded 18432 of 23100
+Encoded 19456 of 23100
+Encoded 20480 of 23100
+Encoded 21504 of 23100
+Encoded 22528 of 23100
+{'rank1': 0.09619952494061758, 'mAP': 0.0318057084322338, 'queries': 3368, 'strangers': 831, 'known': 2537, 'limit': 0.19, 'strangers_accepted': 0.7509025270758123, 'known_rejected': 0.262908947575877}
+{'rank1': 0.2375296912114014, 'mAP': 0.10743705459251865, 'queries': 3368, 'strangers': 831, 'known': 2537, 'limit': 0.32, 'strangers_accepted': 0.851985559566787, 'known_rejected': 0.12495072920772567}

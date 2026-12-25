@@ -83,10 +83,10 @@ def fit(x, ids):
 if __name__ == '__main__':
     from metrics import evaluate, choose
     if '--test' in sys.argv:
-        settings = json.loads(Path('validation.json').read_text())
+        settings = json.loads(Path('data/v1-validation.json').read_text())
         for entry in settings.values():
             entry.update(choose(entry['curve']))
-        Path('validation.json').write_text(json.dumps(settings,indent=2))
+        Path('data/v1-validation.json').write_text(json.dumps(settings,indent=2))
         body.to(memory_format=torch.channels_last)
         q,g = files('query'),files('bounding_box_test')
         x = encode(q+g)
@@ -95,7 +95,7 @@ if __name__ == '__main__':
             if key == 'trained':
                 tail.load_state_dict(torch.load('data/tail.pt',map_location=device,weights_only=True))
             results[key] = evaluate(q,g,features(x),settings[key]['limit'])
-        Path('test.json').write_text(json.dumps(results,indent=2))
+        Path('data/v1-test.json').write_text(json.dumps(results,indent=2))
     else:
         train,val = [set(map(int,Path(k+'_ids.txt').read_text().split())) for k in ('train','val')]
         assert not train & val
@@ -112,4 +112,4 @@ if __name__ == '__main__':
         t = [p for p in paths if pid(p) in train]
         fit(encode(t),[pid(p) for p in t])
         results['trained'] = evaluate(q,g,features(v))
-        Path('validation.json').write_text(json.dumps(results,indent=2))
+        Path('data/v1-validation.json').write_text(json.dumps(results,indent=2))
