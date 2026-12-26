@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import torch
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile, Response
+from fastapi import FastAPI, File, Form, Header, HTTPException, UploadFile, Response
 from PIL import Image, ImageOps
 from model import network, preprocess
 
@@ -63,13 +63,24 @@ def enroll(name: str = Form(...), images: list[UploadFile] = File(...)):
     return {'name':name,'images':len(rows)}
 
 
+@app.delete('/targets')
+def clear_gallery(x_confirm_clear: str = Header(default='')):
+    if x_confirm_clear != 'CLEAR':
+        raise HTTPException(400, 'Confirmation required')
+    with closing(sqlite3.connect(db)) as con, con:
+        con.execute('BEGIN IMMEDIATE')
+        count = con.execute('SELECT COUNT(DISTINCT name) FROM photos').fetchone()[0]
+        con.execute('DELETE FROM photos')
+    return {'removed': count}
+
+
 @app.get('/photos/{key}')
 def thumbnail(key:int):
     with closing(sqlite3.connect(db)) as con:
         row = con.execute('SELECT image FROM photos WHERE id=?',(key,)).fetchone()
     if not row:
         raise HTTPException(404,'Unknown photo')
-    return Response(row[0],media_type='image/jpeg')
+    return Response(row[0],media_type='image/jpeg',headers={'Cache-Control':'no-store'})
 
 
 @app.post('/identify')

@@ -4,6 +4,11 @@ Enrol a name with 1–5 images. Upload a query to see the nearest five distinct 
 
 ## Run locally
 
+On Windows with Docker Desktop running, double-click **Start-ReID.cmd** to build the app and open the browser. The terminal command below works across platforms. Stop the detached services with `docker compose down`.
+
+**Clear gallery** asks before removing all enrolments from the active database. This leaves original files and model weights untouched. A browser refresh or container restart keeps enrolments. For a practical demo, photograph the same object from two angles. Enrol one view, query the other and then try an unseen object. These object tests illustrate the interface. Use the Market-1501 evaluation for evidence of cross-camera pedestrian performance.
+
+
 With Docker Desktop running, use `docker compose up` and open [localhost:8080](http://localhost:8080). The first build downloads CPU dependencies. The bundled checkpoint needs no dataset or GPU. Nginx serves the UI and proxies FastAPI. SQLite stores embeddings and thumbnails in the gallery volume. Use `docker compose down` to stop and retain data. Upgrading from v1? Run `docker compose up --build` and re-enrol targets. The original database remains in the volume. Version 2 uses gallery-v2.sqlite to avoid mixing incompatible vectors.
 
 ```sh

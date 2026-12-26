@@ -36,5 +36,12 @@ class Lookup(unittest.TestCase):
                 top = query()['closest']
                 self.assertEqual(len(top),5)
                 self.assertEqual(client.get(top[0]['url']).status_code,200)
+                self.assertEqual(client.delete('/targets').status_code,400)
+                self.assertEqual(client.get('/health').json()['targets'],6)
+                cleared = client.delete('/targets',headers={'X-Confirm-Clear':'CLEAR'})
+                self.assertEqual(cleared.json()['removed'],6)
+                self.assertEqual(client.get('/health').json()['targets'],0)
+                self.assertEqual(client.get(top[0]['url']).status_code,404)
+                self.assertEqual(query()['closest'],[])
             finally:
                 app.db = old

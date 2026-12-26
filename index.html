@@ -36,8 +36,9 @@ figcaption{font-size:15px;margin:7px 0 3px}figure small{font-size:13px}
 meter{width:100%;display:block;accent-color:#218572}
 @media(max-width:850px){figure{width:calc((100% - 24px)/3)}}
 @media(max-width:520px){figure{width:calc(50% - 6px)}form{padding:16px}}
+#clear{width:auto;color:#923629;background:white;border:1px solid #debcb5;padding:8px 14px;font-size:14px}
 </style>
-<header><b>ReID / Gallery</b><span id="health">Connecting…</span></header>
+<header><b>ReID / Gallery</b><span id="health">Connecting…</span><button id="clear" type="button">Clear gallery</button></header>
 <h1>Find a target</h1>
 <p>Compare a new image with your local gallery. Unfamiliar targets can be marked as new.</p>
 <section>
@@ -86,6 +87,21 @@ async function health(){
  const r=await fetch('/health'), data=await r.json()
  cutoff=1-data.distance_limit
  document.querySelector('#health').textContent=data.model_version+' | '+data.targets+' enrolled | min similarity '+cutoff.toFixed(2)
+}
+document.querySelector('#clear').onclick=async()=>{
+ if(!confirm('Permanently remove ALL enrolled names, thumbnails and embeddings from this gallery? Original files and model weights will stay unchanged.'))return
+ document.querySelectorAll('button').forEach(b=>b.disabled=true)
+ try{
+  const response=await fetch('/targets',{method:'DELETE',headers:{'X-Confirm-Clear':'CLEAR'}})
+  if(!response.ok)throw Error('Could not clear gallery. Rebuild the model service and try again.')
+  const data=await response.json()
+  grid.replaceChildren()
+  if(preview)URL.revokeObjectURL(preview)
+  for(const form of document.forms)form.reset()
+  statusBox.textContent='Gallery cleared. Targets removed: '+data.removed
+  await health()
+ }catch(err){statusBox.textContent=err.message}
+ finally{document.querySelectorAll('button').forEach(b=>b.disabled=false)}
 }
 function card(url,title,score){
  const item=document.createElement('figure'),pic=new Image(),caption=document.createElement('figcaption')
